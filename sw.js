@@ -1,76 +1,48 @@
-const CACHE_NAME = 'opencv-cache-v1';
-const urlsToCache = [
-    '/',
-    '/index.html',
-    '/css/styles.css',
-    '/css/themes.css',
-    '/js/main.js',
-    '/js/themes.js',
-    '/js/translations.js',
-    '/js/config.js',
-    '/images/profile-placeholder.jpg',
-    '/fontawesome-free-web/css/all.min.css',
-    '/fontawesome-free-web/js/all.min.js'
+// Network first: visitors always get the latest version, the cache is only used offline.
+const CACHE_NAME = 'opencv-cache-v2';
+const PRECACHE = [
+    './',
+    'css/styles.css',
+    'css/themes.css',
+    'js/config.js',
+    'js/themes.js',
+    'js/translations.js',
+    'js/render.js',
+    'js/main.js',
+    'fontawesome-free-web/css/all.min.css',
+    'fontawesome-free-web/webfonts/fa-solid-900.woff2',
+    'fontawesome-free-web/webfonts/fa-brands-400.woff2'
 ];
 
-// Install service worker
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('Opened cache');
-                return cache.addAll(urlsToCache);
-            })
+            .then(cache => cache.addAll(PRECACHE))
+            .then(() => self.skipWaiting())
     );
 });
 
-// Fetch resources
-self.addEventListener('fetch', event => {
-    event.respondWith(
-        caches.match(event.request)
-            .then(response => {
-                // Cache hit - return response
-                if (response) {
-                    return response;
-                }
-
-                // Clone the request because it's a stream and can only be consumed once
-                const fetchRequest = event.request.clone();
-
-                return fetch(fetchRequest)
-                    .then(response => {
-                        // Check if we received a valid response
-                        if (!response || response.status !== 200 || response.type !== 'basic') {
-                            return response;
-                        }
-
-                        // Clone the response because it's a stream and can only be consumed once
-                        const responseToCache = response.clone();
-
-                        caches.open(CACHE_NAME)
-                            .then(cache => {
-                                cache.put(event.request, responseToCache);
-                            });
-
-                        return response;
-                    });
-            })
-    );
-});
-
-// Update service worker
 self.addEventListener('activate', event => {
-    const cacheWhitelist = [CACHE_NAME];
-
     event.waitUntil(
-        caches.keys().then(cacheNames => {
-            return Promise.all(
-                cacheNames.map(cacheName => {
-                    if (cacheWhitelist.indexOf(cacheName) === -1) {
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
+        caches.keys()
+            .then(names => Promise.all(names.filter(name => name.startsWith('opencv-cache-') && name !== CACHE_NAME).map(name => caches.delete(name))))
+            .then(() => self.clients.claim())
     );
-}); 
+});
+
+self.addEventListener('fetch', event => {
+    const { request } = event;
+    if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+    event.respondWith(
+        fetch(request)
+            .then(response => {
+                if (response.ok) {
+                    const copy = response.clone();
+                    event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+                }
+                return response;
+            })
+            .catch(async () => await caches.match(request) || Response.error())
+    );
+});

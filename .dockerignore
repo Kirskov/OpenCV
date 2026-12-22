@@ -1,0 +1,9 @@
+.git
+.github
+docker/docker-compose.yml
+fontawesome-free-web/js
+fontawesome-free-web/metadata
+fontawesome-free-web/scss
+fontawesome-free-web/sprites
+fontawesome-free-web/svgs
+*.md

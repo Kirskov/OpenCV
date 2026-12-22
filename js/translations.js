@@ -116,7 +116,15 @@ const translations = {
         config_email_placeholder: "Your email address",
         config_contact_email_placeholder: "Email for contact",
         config_contact_phone_placeholder: "Your phone number",
-        config_contact_location_placeholder: "Your location"
+        config_contact_location_placeholder: "Your location",
+
+        // Interface
+        skip_to_content: "Skip to main content",
+        select_language: "Select language",
+        language_changed: "Language changed to English",
+        toggle_menu: "Menu",
+        back_to_top: "Back to top",
+        rights_reserved: "All rights reserved."
     },
     fr: {
         language_name: "Français",
@@ -235,6 +243,14 @@ const translations = {
         config_email_placeholder: "Votre adresse email",
         config_contact_email_placeholder: "Email pour les contacts",
         config_contact_phone_placeholder: "Votre numéro de téléphone",
-        config_contact_location_placeholder: "Votre localisation"
+        config_contact_location_placeholder: "Votre localisation",
+
+        // Interface
+        skip_to_content: "Aller au contenu principal",
+        select_language: "Choisir la langue",
+        language_changed: "Langue changée : français",
+        toggle_menu: "Menu",
+        back_to_top: "Retour en haut",
+        rights_reserved: "Tous droits réservés."
     }
-}; 
+};
