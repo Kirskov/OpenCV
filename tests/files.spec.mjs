@@ -20,6 +20,11 @@ test('texts used by the page exist in the translations', () => {
     expect(keys.filter(key => !translations.en[key])).toEqual([]);
 });
 
+test('every translated text is used', () => {
+    const sources = ['index.html', 'js/render.js', 'js/themes.js', 'js/main.js'].map(read).join('\n');
+    expect(Object.keys(translations.en).filter(key => !new RegExp(`\\b${key}\\b`).test(sources))).toEqual([]);
+});
+
 test('every configured language has content', () => {
     const { primary, translations: others } = config.languageSettings;
     expect([primary, ...others].filter(lang => !config.content[lang])).toEqual([]);
