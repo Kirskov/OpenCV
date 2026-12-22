@@ -1,5 +1,6 @@
 .git
 .github
+tests
 docker/docker-compose.yml
 fontawesome-free-web/js
 fontawesome-free-web/metadata

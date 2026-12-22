@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Start the Docker image
+        run: |
+          docker build -t portfolio -f docker/Dockerfile .
+          docker run -d -p 8080:80 portfolio
+
+      - name: Install the test tools
+        working-directory: tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+
+      - name: Run the tests on the Docker image
+        working-directory: tests
+        run: npm test
+        env:
+          BASE_URL: http://localhost:8080
