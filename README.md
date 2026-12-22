@@ -51,6 +51,19 @@ docker compose -f docker/docker-compose.yml up -d --build
 
 The site is served on port 80. Run the same command again after changing the content.
 
+## Tests
+
+The tests run on every pull request. To run them on your machine (Node.js required):
+
+```bash
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+On Debian or Ubuntu, add `--with-deps` to the `install` command to get the system libraries. To test the Docker image instead of the source files, start it and run `BASE_URL=http://localhost npm test`.
+
 ## Language Support
 
 Languages are declared in `js/config.js`:
