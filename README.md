@@ -13,6 +13,8 @@ A modern, responsive, and accessible portfolio website built with HTML, CSS, and
 - 🔄 Dynamic content loading
 - 🌙 Theme system with 10 beautiful themes
 - 🔍 SEO-friendly
+- 🖨️ Print stylesheet: print the page to get a clean PDF of your CV
+- 📴 Works offline after the first visit
 - 📊 Sections for:
   - About Me
   - Education
@@ -41,28 +43,23 @@ A modern, responsive, and accessible portfolio website built with HTML, CSS, and
    - `css/styles.css` for styling customization
    - `css/themes.css` for theme customization
 
+## Docker
+
+```bash
+docker compose -f docker/docker-compose.yml up -d --build
+```
+
+The site is served on port 80. Run the same command again after changing the content.
+
 ## Language Support
 
-The portfolio supports dynamic language configuration:
+Languages are declared in `js/config.js`:
 
-1. Languages are configured through the configuration panel
-2. Users can add new languages and translations
-3. All UI elements support translation
-4. Language settings persist across sessions
-5. Easy addition of new languages without code changes
+- `primary` is the language shown on the first visit
+- `translations` lists the other languages offered in the language picker (hidden when the list is empty)
+- the visitor's choice is remembered on their device
 
-### Adding a New Language
-
-1. Open the configuration panel
-2. Navigate to Language Settings
-3. Add your new language
-4. Provide translations for all content
-5. Save your changes
-
-The system will automatically:
-- Add the language to the language picker
-- Create necessary translation entries
-- Update the UI to support the new language
+See [Adding Languages](#adding-languages) for the steps.
 
 ## Themes
 
@@ -80,9 +77,8 @@ Available themes:
 
 Each theme includes:
 - Consistent color scheme
-- Dark/light variants
 - Mobile-optimized styles
-- Accessible contrast ratios
+- Text contrast of at least 4.5:1 (WCAG AA)
 - Smooth transitions
 
 ## Mobile Navigation
@@ -130,6 +126,11 @@ The configuration in `config.js` follows this structure:
                 "github": "GitHub URL",
                 "twitter": "Twitter URL",
                 "email": "mailto:your@email.com"
+            },
+            "contact": {
+                "email": "email@example.com",
+                "phone": "Phone number",
+                "location": "Location"
             },
             "education": [
                 {
@@ -181,6 +182,7 @@ To add a new language:
 1. Add the language code to `translations` array in `languageSettings`
 2. Create a new language object in the `content` object using the language code
 3. Fill in all the content following the same structure as the English content
+4. Add the interface texts for that language in `js/translations.js` (missing texts fall back to English)
 
 Example for adding Spanish:
 ```javascript

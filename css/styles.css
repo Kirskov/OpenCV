@@ -1,4 +1,8 @@
 /* Base Styles */
+[hidden] {
+    display: none !important;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -40,14 +44,18 @@ p { font-size: 1.1rem; }
     top: -40px;
     left: 0;
     background: var(--primary-color);
-    color: var(--background-color);
+    color: var(--on-primary);
     padding: 8px;
-    z-index: 100;
+    z-index: 1100;
     transition: top 0.3s ease;
 }
 
 .skip-link:focus {
     top: 0;
+}
+
+#main-content:focus {
+    outline: none;
 }
 
 .container {
@@ -93,7 +101,7 @@ button {
 /* Header Styles */
 header {
     background-color: var(--primary-color);
-    color: #fff;
+    color: var(--on-primary);
     padding: 40px 0;
 }
 
@@ -126,7 +134,6 @@ header {
 
 .header-text p {
     font-size: 1.2rem;
-    opacity: 0.9;
     margin-bottom: 15px;
 }
 
@@ -144,9 +151,8 @@ header {
     justify-content: center;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+    color: var(--on-primary);
     margin: 0 5px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     line-height: 1;
 }
 
@@ -201,19 +207,12 @@ header {
 .nav-links a {
     position: relative;
     padding: 12px 15px;
-    color: #ffffff;
+    color: var(--on-nav);
     font-weight: 700;
     text-shadow: none;
     white-space: nowrap;
     display: block;
     font-size: 1.1rem;
-}
-
-/* Specific theme rule for Light theme */
-[data-theme="light"] .nav-links a {
-    color: #000000;
-    text-shadow: none;
-    font-weight: 700;
 }
 
 .nav-links a:hover {
@@ -225,11 +224,6 @@ header {
     text-decoration: underline;
     color: var(--hover-color);
     font-weight: 700;
-    background-color: transparent;
-}
-
-[data-theme="light"] .nav-links a[aria-current="true"] {
-    color: var(--hover-color);
     background-color: transparent;
 }
 
@@ -267,7 +261,7 @@ main {
 .section h2 {
     font-size: 2rem;
     margin-bottom: 20px;
-    color: var(--primary-color);
+    color: var(--primary-text);
     position: relative;
     z-index: 2;
     background-color: var(--card-bg);
@@ -314,13 +308,13 @@ main {
 }
 
 .education-item .date {
-    color: var(--accent-color);
+    color: var(--accent-text);
     font-style: italic;
     margin-bottom: 10px;
 }
 
 .education-item .mention {
-    color: #4a90e2;
+    color: var(--accent-text);
     font-style: italic;
     margin: 5px 0;
     font-size: 0.9em;
@@ -351,7 +345,7 @@ main {
 
 .skills-list li:hover {
     background-color: var(--secondary-color);
-    color: #fff;
+    color: var(--on-secondary);
     transform: scale(1.05);
 }
 
@@ -414,19 +408,18 @@ main {
     display: inline-block;
     padding: 12px 24px; /* Increased padding for better touch targets */
     background-color: var(--primary-color);
-    color: #ffffff;
+    color: var(--on-primary);
     border-radius: 6px;
     font-size: 1.1rem;
     font-weight: 600;
     border: none;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     min-height: 44px; /* Minimum touch target size */
 }
 
 .btn:hover {
     background-color: var(--secondary-color);
-    color: #ffffff;
+    color: var(--on-secondary);
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -456,7 +449,7 @@ main {
 }
 
 .experience-item .date {
-    color: var(--accent-color);
+    color: var(--accent-text);
     font-style: italic;
     margin-bottom: 10px;
 }
@@ -486,13 +479,15 @@ main {
 
 .contact-item i {
     font-size: 1.5rem;
-    color: var(--primary-color);
-    background-color: rgba(var(--primary-color-rgb), 0.1);
+    color: var(--primary-text);
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
     padding: 10px;
     border-radius: 50%;
 }
 
 .contact-item p {
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--text-color);
     font-weight: 500;
 }
@@ -537,50 +532,17 @@ footer {
     background-color: #5f4dd1 !important;
 }
 
-#theme-toggle:focus {
-    outline: none !important;
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+/* Mobile Styles */
+.menu-toggle,
+.menu-overlay {
+    display: none;
 }
 
-/* Mobile Styles */
 @media (max-width: 768px) {
-    .nav-content {
-        position: fixed;
-        top: 0;
-        left: -250px;
-        width: 250px;
-        height: 100vh;
-        background-color: var(--card-bg);
-        padding: 20px 15px;
-        transition: left 0.3s ease;
-        z-index: 1001;
-        overflow-y: auto;
-        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-links a {
-        padding: 12px 15px;
-        border-radius: 4px;
-        margin: 2px 0;
-        text-align: left;
-        font-size: 1rem;
-        color: var(--text-color) !important;
-        background-color: var(--bg-color);
-        border: 1px solid var(--border-color);
-        transition: all 0.3s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus {
-        background-color: var(--primary-color);
-        color: #ffffff !important;
-        border-color: var(--primary-color);
-    }
-
-    .nav-links a[aria-current="true"] {
-        background-color: var(--primary-color);
-        color: #ffffff !important;
-        border-color: var(--primary-color);
+    .main-nav {
+        height: 0;
+        background: transparent;
+        box-shadow: none;
     }
 
     .menu-toggle {
@@ -589,61 +551,81 @@ footer {
         top: 15px;
         left: 15px;
         z-index: 1002;
-        background: var(--primary-color);
+        min-width: 44px;
+        min-height: 44px;
+        background: var(--nav-bg);
+        color: var(--on-nav);
         border: 2px solid var(--border-color);
         border-radius: 4px;
-        padding: 8px 12px;
-        color: #ffffff;
-        cursor: pointer;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
-    .nav-controls {
-        margin-top: 15px;
-        justify-content: flex-start;
+    /* The overlay lives inside .main-nav so that it stays below the menu */
+    .menu-open .menu-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.5);
     }
 
-    .main-nav {
-        background: transparent;
-        box-shadow: none;
-    }
-
-    /* Overlay when menu is open */
-    .menu-overlay {
-        display: none;
+    .nav-content {
         position: fixed;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 1000;
+        width: 250px;
+        height: 100vh;
+        height: 100dvh;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 75px 15px 20px;
+        background-color: var(--card-bg);
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        overflow-y: auto;
+        z-index: 1001;
+        /* visibility also keeps the closed menu out of keyboard navigation */
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease, visibility 0.3s;
     }
 
-    .menu-overlay.active {
-        display: block;
+    .menu-open .nav-content {
+        visibility: visible;
+        transform: none;
     }
 
-    /* Ensure main content is not hidden */
-    main {
-        padding-top: 60px;
+    .nav-links {
+        flex: none;
+        flex-direction: column;
+        margin-right: 0;
     }
-}
 
-/* Theme-specific adjustments */
-[data-theme="light"] .nav-links a {
-    color: var(--text-color) !important;
-    background-color: var(--bg-color);
-}
+    .nav-links a {
+        font-size: 1rem;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+    }
 
-[data-theme="dark"] .nav-content {
-    background-color: var(--bg-color);
-    border-right: 1px solid var(--border-color);
-}
+    .nav-links a:hover,
+    .nav-links a:focus,
+    .nav-links a[aria-current="true"],
+    .nav-links a[aria-current="true"]:hover {
+        background-color: var(--primary-color);
+        color: var(--on-primary);
+        border-color: var(--primary-color);
+    }
 
-[data-theme="dark"] .nav-links a {
-    background-color: var(--card-bg);
-    color: var(--text-color) !important;
+    .nav-links [data-tooltip]::before {
+        display: none;
+    }
+
+    header {
+        padding-top: 75px;
+    }
 }
 
 .theme-tooltip {
@@ -679,11 +661,16 @@ footer {
     padding: 8px;
     max-height: 300px;
     overflow-y: auto;
-    z-index: 1000;
+    z-index: 1003;
     width: 200px;
 }
 
 .theme-option {
+    width: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
     padding: 10px 15px;
     cursor: pointer;
     border-radius: 4px;
@@ -694,9 +681,17 @@ footer {
     transition: all 0.2s ease;
 }
 
-.theme-option:hover {
+.theme-option:hover,
+.theme-option[aria-pressed="true"] {
     background-color: var(--section-bg);
-    transform: translateX(5px);
+}
+
+.theme-option[aria-pressed="true"] {
+    font-weight: 700;
+}
+
+.theme-icon {
+    font-size: 1.2em;
 }
 
 /* Scrollbar Styles for Theme Menu */
@@ -717,8 +712,6 @@ footer {
 /* Responsive Theme Menu */
 @media (max-width: 768px) {
     .theme-menu {
-        bottom: 75px;
-        right: 20px;
         max-height: 60vh;
         width: 180px;
     }
@@ -880,7 +873,7 @@ footer {
 .language-selector:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
 }
 
 .language-selector:hover {
@@ -888,7 +881,7 @@ footer {
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
     .language-selector {
         border: 2px solid currentColor;
     }
@@ -993,7 +986,7 @@ footer {
 
 .interests-list li:hover {
     background-color: var(--secondary-color);
-    color: #fff;
+    color: var(--on-secondary);
     transform: scale(1.05);
 }
 
@@ -1053,8 +1046,20 @@ footer {
 }
 
 /* Add high contrast mode support */
-@media (prefers-contrast: high) {
-    :root {
+@media (prefers-contrast: more) {
+    :root[data-theme] {
+        --on-primary: #FFFFFF;
+        --on-secondary: #FFFFFF;
+        --on-nav: #FFFFFF;
+        --nav-bg: #000080;
+        --footer-bg: #000080;
+        --footer-text: #FFFFFF;
+        --hover-color: #FFFF00;
+        --heading-color: #000000;
+        --primary-text: #000080;
+        --accent-text: #000080;
+        --accent-bg: #FFFFFF;
+        --section-bg: #FFFFFF;
         --primary-color: #0000FF;
         --secondary-color: #000080;
         --text-color: #000000;
@@ -1129,7 +1134,7 @@ input:focus,
 textarea:focus,
 select:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
 }
 
 /* Error States */
@@ -1155,21 +1160,106 @@ select:focus {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(var(--background-color-rgb), 0.8);
+    background: color-mix(in srgb, var(--bg-color) 80%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Print Styles */
+/* Print Styles: a clean CV on paper or in PDF, whatever the theme */
 @media print {
-    .no-print {
-        display: none;
+    :root[data-theme] {
+        --text-color: #000000;
+        --heading-color: #000000;
+        --primary-text: #000000;
+        --accent-text: #444444;
+        --on-primary: #000000;
+        --bg-color: #ffffff;
+        --card-bg: #ffffff;
+        --accent-bg: #ffffff;
+        --border-color: #cccccc;
     }
 
-    a[href]::after {
+    @page {
+        margin: 15mm;
+    }
+
+    body {
+        font-size: 11pt;
+    }
+
+    .main-nav,
+    .skip-link,
+    .social-links,
+    .project-img,
+    #theme-toggle,
+    .theme-menu,
+    .back-to-top,
+    footer {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    header {
+        background: none;
+        padding: 0 0 10px;
+    }
+
+    main {
+        padding: 0;
+    }
+
+    .section {
+        margin-bottom: 15px;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .section h2 {
+        font-size: 1.4rem;
+        margin: 0 0 10px;
+        padding: 0 0 4px;
+        break-after: avoid;
+    }
+
+    .education-item,
+    .experience-item,
+    .skill-category,
+    .interest-category,
+    .project-card,
+    .contact-item {
+        break-inside: avoid;
+    }
+
+    .education-item,
+    .experience-item {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+    }
+
+    .project-card,
+    .contact-item,
+    .project-info {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .btn {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+        min-height: 0;
+        font-size: 0.9rem;
+    }
+
+    .btn::after {
         content: " (" attr(href) ")";
-        font-size: 0.8em;
+        font-weight: normal;
     }
 }
 
@@ -1177,21 +1267,6 @@ select:focus {
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px; /* Reduced from 120px to account for actual header height */
-}
-
-/* Ensure section headings are visible when navigating via anchor links */
-section[id],
-div[id] {
-    scroll-margin-top: 80px; /* Match the scroll-padding-top value */
-    position: relative;
-    z-index: 1;
-}
-
-/* For browsers that don't support scroll-margin-top */
-@supports not (scroll-margin-top: 80px) {
-    html {
-        scroll-padding-top: 80px;
-    }
 }
 
 /* Reduced Motion Support */
@@ -1207,57 +1282,13 @@ div[id] {
     }
 }
 
-/* Navigation Styles */
-.menu-toggle {
-    display: none; /* Hide by default on desktop */
-}
-
-.menu-overlay {
-    display: none; /* Hide by default */
-}
-
-@media (max-width: 768px) {
-    .menu-toggle {
-        display: block; /* Show only on mobile */
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        z-index: 1002;
-        background: var(--primary-color);
-        border: 2px solid var(--border-color);
-        border-radius: 4px;
-        padding: 8px 12px;
-        color: #ffffff;
-        cursor: pointer;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-content {
-        position: fixed;
-        top: 0;
-        left: -250px;
-        width: 250px;
-        height: 100vh;
-        background-color: var(--card-bg);
-        padding: 20px 15px;
-        transition: left 0.3s ease;
-        z-index: 1001;
-        overflow-y: auto;
-        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-content.active {
-        left: 0;
-    }
-}
-
 /* Back to Top Button */
 .back-to-top {
     position: fixed;
     bottom: 20px;
     right: 20px;
     background-color: var(--primary-color);
-    color: #ffffff;
+    color: var(--on-primary);
     width: 45px;
     height: 45px;
     border-radius: 50%;
@@ -1280,21 +1311,14 @@ div[id] {
 
 .back-to-top:hover {
     background-color: var(--secondary-color);
+    color: var(--on-secondary);
     transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {
     .back-to-top {
-        bottom: 70px; /* Adjust for mobile to avoid overlapping with other elements */
-        right: 15px;
-        width: 40px;
-        height: 40px;
+        right: 22px;
     }
-}
-
-/* Ensure proper contrast in all themes */
-[data-theme] .back-to-top {
-    color: #ffffff !important;
 }
 
 /* Add reduced motion support */
@@ -1302,4 +1326,4 @@ div[id] {
     .back-to-top {
         transition: none;
     }
-} 
+}

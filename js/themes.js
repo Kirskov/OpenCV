@@ -11,118 +11,64 @@ const themes = [
     { id: 'monochrome', name: 'Monochrome', icon: '⚫' }
 ];
 
-// Initialize theme selector
+const THEME_KEY = 'selectedTheme';
+
+function setTheme(themeId) {
+    const theme = themes.find(t => t.id === themeId) || themes[0];
+    document.documentElement.dataset.theme = theme.id;
+    document.getElementById('theme-toggle').textContent = theme.icon;
+    document.querySelectorAll('.theme-option').forEach(option => {
+        option.setAttribute('aria-pressed', option.dataset.themeId === theme.id);
+    });
+}
+
 function initThemeSelector() {
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeMenu = document.createElement('div');
-    themeMenu.className = 'theme-menu';
-    themeMenu.style.display = 'none';
-    themeMenu.style.position = 'fixed';
-    themeMenu.style.bottom = '140px';
-    themeMenu.style.right = '20px';
-    themeMenu.style.backgroundColor = 'var(--card-bg)';
-    themeMenu.style.border = '1px solid var(--border-color)';
-    themeMenu.style.borderRadius = '8px';
-    themeMenu.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
-    themeMenu.style.padding = '8px';
-    themeMenu.style.maxHeight = '300px';
-    themeMenu.style.overflowY = 'auto';
-    themeMenu.style.zIndex = '1000';
-    themeMenu.style.width = '200px';
+    const { default: defaultTheme, available } = portfolioConfig.themeSettings;
+    const availableThemes = themes.filter(theme => available.includes(theme.id));
+    const toggle = document.getElementById('theme-toggle');
+    const menu = document.getElementById('theme-menu');
 
-    // Create theme options
-    themes.forEach(theme => {
-        const themeOption = document.createElement('div');
-        themeOption.className = 'theme-option';
-        themeOption.style.padding = '10px 15px';
-        themeOption.style.cursor = 'pointer';
-        themeOption.style.borderRadius = '4px';
-        themeOption.style.display = 'flex';
-        themeOption.style.alignItems = 'center';
-        themeOption.style.gap = '10px';
-        themeOption.style.color = 'var(--text-color)';
-        themeOption.style.transition = 'all 0.2s ease';
+    const setMenuOpen = open => {
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', open);
+    };
 
-        const themeIcon = document.createElement('span');
-        themeIcon.style.fontSize = '1.2em';
-        themeIcon.textContent = theme.icon;
+    availableThemes.forEach(theme => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'theme-option';
+        option.dataset.themeId = theme.id;
 
-        const themeName = document.createElement('span');
-        themeName.textContent = theme.name;
+        const icon = document.createElement('span');
+        icon.className = 'theme-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = theme.icon;
+        option.append(icon, theme.name);
 
-        themeOption.appendChild(themeIcon);
-        themeOption.appendChild(themeName);
-
-        themeOption.addEventListener('mouseover', () => {
-            themeOption.style.backgroundColor = 'var(--section-bg)';
-            themeOption.style.transform = 'translateX(5px)';
-        });
-
-        themeOption.addEventListener('mouseout', () => {
-            themeOption.style.backgroundColor = '';
-            themeOption.style.transform = '';
-        });
-
-        themeOption.addEventListener('click', () => {
+        option.addEventListener('click', () => {
             setTheme(theme.id);
-            themeMenu.style.display = 'none';
-            localStorage.setItem('selectedTheme', theme.id);
-            
-            // Update the default theme in the configuration
-            const config = JSON.parse(localStorage.getItem('portfolio-config') || '{}');
-            if (config.themeSettings) {
-                config.themeSettings.default = theme.id;
-                localStorage.setItem('portfolio-config', JSON.stringify(config));
-            }
+            localStorage.setItem(THEME_KEY, theme.id);
+            setMenuOpen(false);
+            toggle.focus();
         });
-        themeMenu.appendChild(themeOption);
+        menu.append(option);
     });
 
-    // Add theme menu to the page
-    document.body.appendChild(themeMenu);
+    toggle.hidden = availableThemes.length < 2;
+    toggle.addEventListener('click', () => setMenuOpen(menu.hidden));
 
-    // Toggle theme menu
-    themeToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        themeMenu.style.display = themeMenu.style.display === 'none' ? 'block' : 'none';
+    document.addEventListener('click', event => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenuOpen(false);
     });
-
-    // Close theme menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!themeMenu.contains(e.target) && e.target !== themeToggle) {
-            themeMenu.style.display = 'none';
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !menu.hidden) {
+            setMenuOpen(false);
+            toggle.focus();
         }
     });
 
-    // Load saved theme or default theme from config
-    const savedTheme = localStorage.getItem('selectedTheme');
-    const config = JSON.parse(localStorage.getItem('portfolio-config') || '{}');
-    const defaultTheme = config.themeSettings?.default || 'default';
-    
-    if (savedTheme) {
-        setTheme(savedTheme);
-    } else {
-        setTheme(defaultTheme);
-    }
+    const saved = localStorage.getItem(THEME_KEY);
+    setTheme(available.includes(saved) ? saved : defaultTheme);
 }
 
-// Set theme
-function setTheme(themeId) {
-    document.documentElement.setAttribute('data-theme', themeId);
-    
-    // Update theme toggle icon
-    const theme = themes.find(t => t.id === themeId);
-    if (theme) {
-        document.getElementById('theme-toggle').textContent = theme.icon;
-    }
-
-    // Add smooth transition
-    document.documentElement.style.transition = 'all 0.3s ease';
-}
-
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', initThemeSelector);
-
-// Export for use in other files
-window.setTheme = setTheme;
-window.initThemeSelector = initThemeSelector; 
+initThemeSelector();

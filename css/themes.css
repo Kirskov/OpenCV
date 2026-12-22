@@ -1,26 +1,34 @@
+/* Text colors (on-*, *-text, hover-color) keep a contrast of at least 4.5:1
+   with their background (WCAG AA). Check them again when changing a palette. */
+
 /* Default Theme (Pink/Purple) */
 :root {
-    --primary-color: #ff6b6b;
+    --primary-color: #d6336c;
     --secondary-color: #845ef7;
     --accent-color: #845ef7;
     --text-color: #2d3436;
     --bg-color: #ffffff;
     --section-bg: #f8f9fa;
     --header-bg: #ff6b6b;
-    --nav-bg: #845ef7;
+    --nav-bg: #6637f5;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    --hover-color: #ffca3a;
+    --hover-color: #ffdc7c;
     --heading-color: #2d3436;
     --accent-bg: #f8f9fa;
     --border-color: #e2e8f0;
-    --footer-bg: #845ef7;
+    --footer-bg: #6637f5;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #000000;
+    --on-nav: #ffffff;
+    --primary-text: #c92a63;
+    --accent-text: #794ff6;
 }
 
 /* Modern Dark Theme */
 [data-theme="dark"] {
-    --primary-color: #845ef7;
+    --primary-color: #7d54f7;
     --secondary-color: #2d3436;
     --accent-color: #ff6b6b;
     --text-color: #e5e5e5;
@@ -36,11 +44,16 @@
     --border-color: #3d3e42;
     --footer-bg: #1a1b1e;
     --footer-text: #e5e5e5;
+    --on-primary: #ffffff;
+    --on-secondary: #ffffff;
+    --on-nav: #ffffff;
+    --primary-text: #a285f9;
+    --accent-text: #ff6b6b;
 }
 
 /* Light Minimalist Theme */
 [data-theme="light"] {
-    --primary-color: #4c6ef5;
+    --primary-color: #4266f4;
     --secondary-color: #364fc7;
     --accent-color: #364fc7;
     --text-color: #212529;
@@ -50,72 +63,92 @@
     --nav-bg: #ffffff;
     --card-bg: #ffffff;
     --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --hover-color: #e03131;
+    --hover-color: #df2d2d;
     --heading-color: #212529;
     --accent-bg: #f8f9fa;
     --border-color: #e2e8f0;
     --footer-bg: #f8f9fa;
     --footer-text: #212529;
+    --on-primary: #ffffff;
+    --on-secondary: #ffffff;
+    --on-nav: #2d3436;
+    --primary-text: #3d62f4;
+    --accent-text: #364fc7;
 }
 
 /* Ocean Theme */
 [data-theme="ocean"] {
-    --primary-color: #0c8599;
+    --primary-color: #0c8194;
     --secondary-color: #1098ad;
     --accent-color: #1098ad;
     --text-color: #212529;
     --bg-color: #e3fafc;
     --section-bg: #ffffff;
     --header-bg: #15aabf;
-    --nav-bg: #0c8599;
+    --nav-bg: #0a6c7d;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(12, 133, 153, 0.1);
-    --hover-color: #ffca3a;
-    --heading-color: #0c8599;
+    --hover-color: #ffdc7c;
+    --heading-color: #0b798b;
     --accent-bg: #e3fafc;
     --border-color: #c5f6fa;
-    --footer-bg: #0c8599;
+    --footer-bg: #0a6c7d;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #000000;
+    --on-nav: #ffffff;
+    --primary-text: #0b798b;
+    --accent-text: #0d7b8c;
 }
 
 /* Forest Theme */
 [data-theme="forest"] {
-    --primary-color: #2b8a3e;
+    --primary-color: #2a863c;
     --secondary-color: #37b24d;
     --accent-color: #37b24d;
     --text-color: #212529;
     --bg-color: #ebfbee;
     --section-bg: #ffffff;
     --header-bg: #40c057;
-    --nav-bg: #2b8a3e;
+    --nav-bg: #236f32;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(43, 138, 62, 0.1);
-    --hover-color: #ff9f1c;
-    --heading-color: #2b8a3e;
+    --hover-color: #ffd7a1;
+    --heading-color: #277e39;
     --accent-bg: #ebfbee;
     --border-color: #d3f9d8;
-    --footer-bg: #2b8a3e;
+    --footer-bg: #236f32;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #2d3436;
+    --on-nav: #ffffff;
+    --primary-text: #287e39;
+    --accent-text: #277f37;
 }
 
 /* Sunset Theme */
 [data-theme="sunset"] {
-    --primary-color: #e8590c;
+    --primary-color: #c64c0a;
     --secondary-color: #fd7e14;
     --accent-color: #fd7e14;
     --text-color: #212529;
     --bg-color: #fff4e6;
     --section-bg: #ffffff;
     --header-bg: #ff922b;
-    --nav-bg: #e8590c;
+    --nav-bg: #a94109;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(232, 89, 12, 0.1);
-    --hover-color: #0350ca;
-    --heading-color: #e8590c;
+    --hover-color: #cee1fe;
+    --heading-color: #bc480a;
     --accent-bg: #fff4e6;
     --border-color: #ffe8cc;
-    --footer-bg: #e8590c;
+    --footer-bg: #a94109;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #2d3436;
+    --on-nav: #ffffff;
+    --primary-text: #bc480a;
+    --accent-text: #b45302;
 }
 
 /* Nordic Theme */
@@ -136,6 +169,11 @@
     --border-color: #d8dee9;
     --footer-bg: #4c566a;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #000000;
+    --on-nav: #ffffff;
+    --primary-text: #4c566a;
+    --accent-text: #4d6d95;
 }
 
 /* Cyberpunk Theme */
@@ -156,6 +194,11 @@
     --border-color: #2c3e50;
     --footer-bg: #2c3e50;
     --footer-text: #ecf0f1;
+    --on-primary: #2d3436;
+    --on-secondary: #000000;
+    --on-nav: #ffffff;
+    --primary-text: #f1c40f;
+    --accent-text: #f3a49b;
 }
 
 /* Pastel Theme */
@@ -170,12 +213,17 @@
     --nav-bg: #ffeaa7;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(250, 177, 160, 0.1);
-    --hover-color: #6c5ce7;
+    --hover-color: #604fe5;
     --heading-color: #2d3436;
     --accent-bg: #fff5f5;
     --border-color: #ffe3e3;
     --footer-bg: #fab1a0;
-    --footer-text: #ffffff;
+    --footer-text: #2d3436;
+    --on-primary: #2d3436;
+    --on-secondary: #2d3436;
+    --on-nav: #2d3436;
+    --primary-text: #d2310b;
+    --accent-text: #8d6c00;
 }
 
 /* Monochrome Theme */
@@ -187,13 +235,18 @@
     --bg-color: #ffffff;
     --section-bg: #f5f5f5;
     --header-bg: #2d3436;
-    --nav-bg: #636e72;
+    --nav-bg: #5a6367;
     --card-bg: #ffffff;
     --card-shadow: 0 2px 4px rgba(45, 52, 54, 0.1);
-    --hover-color: #ff9400;
+    --hover-color: #ffd8a3;
     --heading-color: #2d3436;
     --accent-bg: #f5f5f5;
     --border-color: #dfe6e9;
-    --footer-bg: #2d3436;
+    --footer-bg: #5a6367;
     --footer-text: #ffffff;
+    --on-primary: #ffffff;
+    --on-secondary: #ffffff;
+    --on-nav: #ffffff;
+    --primary-text: #2d3436;
+    --accent-text: #636e72;
 } 
