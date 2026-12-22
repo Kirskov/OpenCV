@@ -3,13 +3,12 @@ FROM nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2
 
 WORKDIR /site
 
-# Only what the site needs: no .git, no Font Awesome sources
+# Only what the site needs
 COPY index.html sw.js ./
 COPY css ./css
 COPY js ./js
 COPY images ./images
-COPY fontawesome-free-web/css/all.min.css ./fontawesome-free-web/css/
-COPY fontawesome-free-web/webfonts ./fontawesome-free-web/webfonts
+COPY fontawesome-free-web ./fontawesome-free-web
 
 # Compress once at build time, served as is by gzip_static
 RUN find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -exec gzip -9 -k {} +

@@ -9,6 +9,11 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Height of the sticky navigation, plus a margin */
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
@@ -23,16 +28,7 @@ h2 { font-size: 2rem; }
 h3 { font-size: 1.5rem; }
 p { font-size: 1.1rem; }
 
-/* Improve focus styles for keyboard navigation */
-:focus {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
-
-:focus:not(:focus-visible) {
-    outline: none;
-}
-
+/* Visible focus for keyboard navigation */
 :focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
@@ -65,13 +61,13 @@ p { font-size: 1.1rem; }
     padding: 0 15px;
 }
 
-a, button, .section, .nav-links a, .skills-list li, 
+a, button, .section, .nav-links a, .skills-list li,
 .project-card, .contact-item, .interests-list li,
-.social-links a, .theme-option, .checkbox-label,
+.social-links a, .theme-option,
 .language-selector, .skip-link {
-    transition: transform 0.3s ease, 
+    transition: transform 0.3s ease,
                 background-color 0.3s ease,
-                color 0.3s ease, 
+                color 0.3s ease,
                 box-shadow 0.3s ease,
                 border-color 0.3s ease;
 }
@@ -209,7 +205,6 @@ header {
     padding: 12px 15px;
     color: var(--on-nav);
     font-weight: 700;
-    text-shadow: none;
     white-space: nowrap;
     display: block;
     font-size: 1.1rem;
@@ -217,18 +212,10 @@ header {
 
 .nav-links a:hover {
     color: var(--hover-color);
-    text-shadow: none;
 }
 
 .nav-links a[aria-current="true"] {
     text-decoration: underline;
-    color: var(--hover-color);
-    font-weight: 700;
-    background-color: transparent;
-}
-
-/* Fix for conflict between aria-current and hover states */
-.nav-links a[aria-current="true"]:hover {
     color: var(--hover-color);
 }
 
@@ -497,6 +484,37 @@ main {
     font-weight: 500;
 }
 
+/* Interests Section */
+.interest-category {
+    margin-bottom: 25px;
+}
+
+.interest-category h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--heading-color);
+}
+
+.interests-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.interests-list li {
+    padding: 8px 15px;
+    background-color: var(--accent-bg);
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.9rem;
+}
+
+.interests-list li:hover {
+    background-color: var(--secondary-color);
+    color: var(--on-secondary);
+    transform: scale(1.05);
+}
+
 /* Footer Styles */
 footer {
     background-color: var(--footer-bg);
@@ -506,35 +524,209 @@ footer {
     margin-top: 40px;
 }
 
-/* Theme Toggle Button - Main Styles */
-#theme-toggle {
-    position: fixed !important;
-    bottom: 80px !important;
-    right: 20px !important;
-    width: 50px !important;
-    height: 50px !important;
-    padding: 12px !important;
-    border: none !important;
-    border-radius: 50% !important;
-    background-color: #6c5ce7 !important;
-    color: #ffffff !important;
-    cursor: pointer !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
-    transition: transform 0.3s ease, background-color 0.3s ease !important;
-    z-index: 9999 !important;
+/* Language Selector Styles */
+.language-selector-container {
+    position: relative;
 }
 
-#theme-toggle i {
-    font-size: 1.5rem !important;
-    color: #ffffff !important;
+.language-selector {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.language-selector:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
+}
+
+.language-selector:hover {
+    border-color: var(--primary-color);
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    padding: 12px;
+    border: none;
+    border-radius: 50%;
+    background-color: #6c5ce7;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    z-index: 9999;
 }
 
 #theme-toggle:hover {
-    transform: scale(1.1) !important;
-    background-color: #5f4dd1 !important;
+    transform: scale(1.1);
+    background-color: #5f4dd1;
+}
+
+/* Theme menu */
+.theme-menu {
+    position: fixed;
+    bottom: 140px;
+    right: 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1003;
+    width: 200px;
+}
+
+.theme-option {
+    width: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color);
+    transition: all 0.2s ease;
+}
+
+.theme-option:hover,
+.theme-option[aria-pressed="true"] {
+    background-color: var(--section-bg);
+}
+
+.theme-option[aria-pressed="true"] {
+    font-weight: 700;
+}
+
+.theme-icon {
+    font-size: 1.2em;
+}
+
+/* Theme menu scrollbar */
+.theme-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.theme-menu::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 3px;
+}
+
+.theme-menu::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary-color);
+    color: var(--on-primary);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--secondary-color);
+    color: var(--on-secondary);
+    transform: translateY(-3px);
+}
+
+/* Tooltip Styles */
+[data-tooltip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-tooltip]:hover::before,
+[data-tooltip]:focus::before {
+    content: attr(data-tooltip-text);
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    min-width: max-content;
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+}
+
+/* Adjust tooltip position for social links */
+.social-links [data-tooltip]::before {
+    bottom: auto;
+    top: 120%;
+}
+
+/* Visually hidden elements for screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* List Styles */
+[role="list"] {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+[role="listitem"] {
+    margin-bottom: 1rem;
 }
 
 /* Mobile Styles */
@@ -617,8 +809,7 @@ footer {
 
     .nav-links a:hover,
     .nav-links a:focus,
-    .nav-links a[aria-current="true"],
-    .nav-links a[aria-current="true"]:hover {
+    .nav-links a[aria-current="true"] {
         background-color: var(--primary-color);
         color: var(--on-primary);
         border-color: var(--primary-color);
@@ -631,426 +822,18 @@ footer {
     header {
         padding-top: 75px;
     }
-}
 
-.theme-tooltip {
-    position: absolute;
-    right: 100%;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: var(--card-bg);
-    color: var(--text-color);
-    padding: 5px 10px;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    margin-right: 10px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-}
-
-#theme-toggle:hover .theme-tooltip {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-}
-
-.theme-menu {
-    position: fixed;
-    bottom: 140px;
-    right: 20px;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    padding: 8px;
-    max-height: 300px;
-    overflow-y: auto;
-    z-index: 1003;
-    width: 200px;
-}
-
-.theme-option {
-    width: 100%;
-    border: none;
-    background: none;
-    font: inherit;
-    text-align: left;
-    padding: 10px 15px;
-    cursor: pointer;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text-color);
-    transition: all 0.2s ease;
-}
-
-.theme-option:hover,
-.theme-option[aria-pressed="true"] {
-    background-color: var(--section-bg);
-}
-
-.theme-option[aria-pressed="true"] {
-    font-weight: 700;
-}
-
-.theme-icon {
-    font-size: 1.2em;
-}
-
-/* Scrollbar Styles for Theme Menu */
-.theme-menu::-webkit-scrollbar {
-    width: 6px;
-}
-
-.theme-menu::-webkit-scrollbar-track {
-    background: var(--bg-color);
-    border-radius: 3px;
-}
-
-.theme-menu::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 3px;
-}
-
-/* Responsive Theme Menu */
-@media (max-width: 768px) {
     .theme-menu {
         max-height: 60vh;
         width: 180px;
     }
-}
 
-/* Add smooth scrolling for the navigation menu */
-.nav-links {
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary-color) transparent;
-}
-
-.nav-links::-webkit-scrollbar {
-    width: 6px;
-}
-
-.nav-links::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.nav-links::-webkit-scrollbar-thumb {
-    background-color: var(--primary-color);
-    border-radius: 3px;
-}
-
-/* Configuration Panel */
-.config-button {
-    display: none;
-}
-
-#config-toggle {
-    display: none;
-}
-
-.config-panel {
-    position: fixed;
-    top: 0;
-    right: -400px;
-    width: 100%;
-    max-width: 400px;
-    height: 100vh;
-    background-color: #fff;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    overflow-y: auto;
-    transition: right 0.3s ease;
-}
-
-.config-panel.open {
-    right: 0;
-}
-
-.config-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.config-header h3 {
-    font-size: 1.3rem;
-    margin: 0;
-}
-
-#close-config {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.2rem;
-    cursor: pointer;
-}
-
-#config-logout {
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 1.2rem;
-    padding: 5px;
-    cursor: pointer;
-    transition: color 0.3s;
-    margin-left: auto;
-}
-
-#config-logout:hover {
-    color: var(--primary-color);
-}
-
-.config-content {
-    padding: 20px;
-}
-
-.config-section {
-    margin-bottom: 30px;
-}
-
-.config-section h4 {
-    font-size: 1.1rem;
-    margin-bottom: 15px;
-    color: var(--primary-color);
-    padding-bottom: 5px;
-    border-bottom: 1px solid #eee;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid var(--border-color);
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 1.1rem;
-    min-height: 44px;
-}
-
-.form-group textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-.config-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.config-actions .btn {
-    flex: 1;
-    min-width: 120px;
-    text-align: center;
-}
-
-/* Language Selector Styles */
-.language-selector-container {
-    position: relative;
-}
-
-.language-selector {
-    padding: 8px 12px;
-    font-size: 1rem;
-    border: 2px solid var(--border-color);
-    border-radius: 4px;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    cursor: pointer;
-    min-width: 120px;
-}
-
-.language-selector:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
-}
-
-.language-selector:hover {
-    border-color: var(--primary-color);
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: more) {
-    .language-selector {
-        border: 2px solid currentColor;
-    }
-    
-    .language-selector:focus {
-        outline: 3px solid currentColor;
-        outline-offset: 2px;
+    .back-to-top {
+        right: 22px;
     }
 }
 
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    .language-selector {
-        transition: none;
-    }
-}
-
-/* Language Settings */
-.language-select {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-family: inherit;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    cursor: pointer;
-}
-
-.translations-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.checkbox-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.checkbox-label:hover {
-    background-color: var(--accent-bg);
-}
-
-.translation-checkbox {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-}
-
-/* No Content Message */
-.no-content-message {
-    text-align: center;
-    padding: 40px 20px;
-    background-color: var(--accent-bg);
-    border-radius: 8px;
-    margin: 20px 0;
-}
-
-.no-content-message p {
-    font-size: 1.2rem;
-    color: var(--text-color);
-    margin-bottom: 10px;
-}
-
-.no-content-message .subtitle {
-    font-size: 0.9rem;
-    color: var(--accent-color);
-    font-style: italic;
-}
-
-/* Interests Section */
-.interest-category {
-    margin-bottom: 25px;
-}
-
-.interest-category h3 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: var(--heading-color);
-}
-
-.interests-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.interests-list li {
-    padding: 8px 15px;
-    background-color: var(--accent-bg);
-    border-radius: 20px;
-    display: inline-block;
-    font-size: 0.9rem;
-}
-
-.interests-list li:hover {
-    background-color: var(--secondary-color);
-    color: var(--on-secondary);
-    transform: scale(1.05);
-}
-
-/* Tooltip Styles */
-[data-tooltip] {
-    position: relative;
-    cursor: help;
-}
-
-[data-tooltip]:hover::before,
-[data-tooltip]:focus::before {
-    content: attr(data-tooltip-text);
-    position: absolute;
-    bottom: -45px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 8px 12px;
-    background-color: rgba(0, 0, 0, 0.9);
-    color: #ffffff;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    z-index: 1000;
-    pointer-events: none;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    opacity: 1;
-    min-width: max-content;
-    text-align: center;
-    font-weight: normal;
-    letter-spacing: 0.2px;
-    line-height: 1.4;
-}
-
-/* Adjust tooltip position for social links */
-.social-links [data-tooltip]::before {
-    bottom: auto;
-    top: 120%;
-    margin-top: 0;
-}
-
-.social-links [data-tooltip]::after {
-    bottom: auto;
-    top: 110%;
-    border-color: transparent transparent rgba(0, 0, 0, 0.9) transparent;
-}
-
-/* Adjust tooltip position for nav links */
-.nav-links [data-tooltip]::before {
-    bottom: -45px;
-    top: auto;
-}
-
-.nav-links [data-tooltip]::after {
-    bottom: -35px;
-    top: auto;
-    border-color: transparent transparent rgba(0, 0, 0, 0.9) transparent;
-}
-
-/* Add high contrast mode support */
+/* High contrast */
 @media (prefers-contrast: more) {
     :root[data-theme] {
         --on-primary: #FFFFFF;
@@ -1073,37 +856,21 @@ footer {
         --border-color: #000000;
     }
 
-    .btn, .nav-links a {
+    .btn,
+    .nav-links a,
+    .language-selector {
         border: 2px solid currentColor;
     }
-}
 
-/* Add reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+    .language-selector:focus {
+        outline: 3px solid currentColor;
+        outline-offset: 2px;
     }
 }
 
-/* Visually hidden elements for screen readers */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* High Contrast Mode Support */
+/* Colors forced by the system */
 @media (forced-colors: active) {
-    :focus {
+    :focus-visible {
         outline: 2px solid CanvasText;
         outline-offset: 2px;
     }
@@ -1113,7 +880,7 @@ footer {
     }
 }
 
-/* Reduced Motion Support */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     * {
         animation-duration: 0.01ms !important;
@@ -1121,54 +888,6 @@ footer {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}
-
-/* List Styles */
-[role="list"] {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-[role="listitem"] {
-    margin-bottom: 1rem;
-}
-
-/* Form Accessibility */
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
-}
-
-/* Error States */
-.error {
-    border-color: var(--error-color);
-}
-
-.error-message {
-    color: var(--error-color);
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-}
-
-/* Loading States */
-.loading {
-    position: relative;
-}
-
-.loading::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: color-mix(in srgb, var(--bg-color) 80%, transparent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 /* Print Styles: a clean CV on paper or in PDF, whatever the theme */
@@ -1201,7 +920,7 @@ select:focus {
     .theme-menu,
     .back-to-top,
     footer {
-        display: none !important;
+        display: none;
     }
 
     .container {
@@ -1265,70 +984,5 @@ select:focus {
     .btn::after {
         content: " (" attr(href) ")";
         font-weight: normal;
-    }
-}
-
-/* Smooth scrolling for the entire page */
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px; /* Reduced from 120px to account for actual header height */
-}
-
-/* Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    
-    .section,
-    section[id],
-    div[id] {
-        transition: none;
-    }
-}
-
-/* Back to Top Button */
-.back-to-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: var(--primary-color);
-    color: var(--on-primary);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    border: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    z-index: 999;
-}
-
-.back-to-top.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.back-to-top:hover {
-    background-color: var(--secondary-color);
-    color: var(--on-secondary);
-    transform: translateY(-3px);
-}
-
-@media (max-width: 768px) {
-    .back-to-top {
-        right: 22px;
-    }
-}
-
-/* Add reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    .back-to-top {
-        transition: none;
     }
 }
